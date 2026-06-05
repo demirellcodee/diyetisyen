@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import { siteConfig } from "@/config/site";
 import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
 
 export default function Contact() {
@@ -61,10 +62,10 @@ export default function Contact() {
           <AnimatedSection delay={0.1}>
             <div className="space-y-6">
               {[
-                { icon: MapPin, label: "Adres", value: "Atatürk Bulvarı No:42, Çankaya, Ankara" },
-                { icon: Phone, label: "Telefon", value: "+90 (312) 555 12 34" },
-                { icon: Mail, label: "E-posta", value: "info@aylinyilmaz.com" },
-                { icon: Clock, label: "Çalışma Saatleri", value: "Pzt-Cmt: 09:00 - 18:00" },
+                { icon: MapPin, label: "Adres", value: siteConfig.contact.address },
+                { icon: Phone, label: "Telefon", value: siteConfig.contact.phone },
+                { icon: Mail, label: "E-posta", value: siteConfig.contact.email },
+                { icon: Clock, label: "Çalışma Saatleri", value: siteConfig.contact.hoursShort },
               ].map((item) => (
                 <div
                   key={item.label}
@@ -87,7 +88,7 @@ export default function Contact() {
               <div className="overflow-hidden rounded-3xl shadow-lg">
                 <iframe
                   title="Konum"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3060.0!2d32.8597!3d39.9208!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDU1JzE0LjkiTiAzMsKwNTEnMzQuOSJF!5e0!3m2!1str!2str!4v1"
+                  src={siteConfig.maps.embedUrl}
                   width="100%"
                   height="250"
                   style={{ border: 0 }}

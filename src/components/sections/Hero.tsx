@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Moon, Sun, Leaf } from "lucide-react";
 import { useTheme } from "next-themes";
+import { siteConfig } from "@/config/site";
 import Image from "next/image";
 
 const navLinks = [
@@ -35,8 +36,8 @@ export default function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
-          src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1920&q=80"
-          alt="Diyetisyen"
+          src={siteConfig.hero.image}
+          alt={siteConfig.name}
           fill
           priority
           className="object-cover object-center"
@@ -70,7 +71,7 @@ export default function Hero() {
               <Leaf className="h-5 w-5 text-white" />
             </div>
             <span className="font-display text-lg font-semibold text-white">
-              Dyt. Aylin Yılmaz
+              {siteConfig.name}
             </span>
           </a>
 
@@ -146,7 +147,7 @@ export default function Hero() {
               transition={{ delay: 0.8, duration: 0.6 }}
               className="inline-block rounded-full bg-sage/20 px-4 py-1.5 text-sm font-medium text-sage-light backdrop-blur-sm border border-sage/30"
             >
-              Uzman Diyetisyen & Beslenme Danışmanı
+              {siteConfig.hero.badge}
             </motion.span>
 
             <motion.h1
@@ -155,8 +156,8 @@ export default function Hero() {
               transition={{ delay: 1, duration: 0.7 }}
               className="mt-6 font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
             >
-              Sağlıklı Yaşam Yolculuğunuzda{" "}
-              <span className="text-sage-light">Yanınızdayım</span>
+              {siteConfig.hero.title}{" "}
+              <span className="text-sage-light">{siteConfig.hero.titleHighlight}</span>
             </motion.h1>
 
             <motion.p
@@ -165,8 +166,7 @@ export default function Hero() {
               transition={{ delay: 1.2, duration: 0.6 }}
               className="mt-6 text-lg text-white/80 leading-relaxed"
             >
-              Bilimsel temelli, kişiye özel beslenme programları ile sağlıklı
-              yaşam hedeflerinize ulaşmanız için profesyonel destek sunuyorum.
+              {siteConfig.hero.subtitle}
             </motion.p>
 
             <motion.div

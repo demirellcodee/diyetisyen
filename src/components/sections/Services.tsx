@@ -1,7 +1,7 @@
 "use client";
 
 import AnimatedSection from "@/components/ui/AnimatedSection";
-import { services } from "@/lib/data/meals";
+import { services } from "@/config/site";
 import {
   Scale,
   TrendingUp,

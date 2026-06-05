@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDb, type BlogPost } from "@/lib/db";
 import { formatDate } from "@/lib/utils";
+import { siteConfig } from "@/config/site";
 import { ArrowLeft, Calendar, Tag } from "lucide-react";
 import Footer from "@/components/sections/Footer";
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Yazı Bulunamadı" };
 
   return {
-    title: `${post.title} | Dyt. Aylin Yılmaz Blog`,
+    title: `${post.title} | ${siteConfig.name} Blog`,
     description: post.excerpt,
     openGraph: {
       title: post.title,

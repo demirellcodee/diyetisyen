@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
+import { siteConfig } from "@/config/site";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import PageLoader from "@/components/ui/PageLoader";
 import ScrollProgress from "@/components/ui/ScrollProgress";
@@ -20,20 +21,12 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Dyt. Aylin Yılmaz | Uzman Diyetisyen & Beslenme Danışmanı",
-  description:
-    "Bilimsel temelli, kişiye özel beslenme programları ile sağlıklı yaşam yolculuğunuzda profesyonel destek. Online randevu alın.",
-  keywords: [
-    "diyetisyen",
-    "beslenme danışmanı",
-    "kilo verme",
-    "sağlıklı beslenme",
-    "online diyet",
-    "sporcu beslenmesi",
-  ],
+  title: siteConfig.seo.title,
+  description: siteConfig.seo.description,
+  keywords: siteConfig.seo.keywords,
   openGraph: {
-    title: "Dyt. Aylin Yılmaz | Uzman Diyetisyen",
-    description: "Sağlıklı yaşam yolculuğunuzda yanınızdayım.",
+    title: siteConfig.name,
+    description: siteConfig.hero.subtitle,
     type: "website",
     locale: "tr_TR",
   },

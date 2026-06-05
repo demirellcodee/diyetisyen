@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import AnimatedSection, { Counter } from "@/components/ui/AnimatedSection";
-import { stats, credentials } from "@/lib/data/meals";
+import { stats, credentials, siteConfig } from "@/config/site";
 import { GraduationCap, Award, Star } from "lucide-react";
 
 const icons = [GraduationCap, Star, Award];
@@ -19,7 +19,7 @@ export default function About() {
             Hakkımda
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold text-forest dark:text-cream sm:text-4xl">
-            Sağlığınız İçin Buradayım
+            {siteConfig.about.title}
           </h2>
           <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-sage" />
         </AnimatedSection>
@@ -30,31 +30,39 @@ export default function About() {
               <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-sage/20 to-beige/40 blur-sm" />
               <div className="relative overflow-hidden rounded-3xl shadow-2xl">
                 <Image
-                  src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80"
-                  alt="Dyt. Aylin Yılmaz"
+                  src={siteConfig.about.image}
+                  alt={siteConfig.name}
                   width={600}
                   height={700}
                   className="h-[500px] w-full object-cover object-top"
                 />
               </div>
               <div className="absolute -bottom-6 -right-6 rounded-2xl bg-sage p-6 text-white shadow-xl">
-                <p className="font-display text-3xl font-bold">12+</p>
+                <p className="font-display text-3xl font-bold">{siteConfig.about.experienceYears}</p>
                 <p className="text-sm text-white/80">Yıl Deneyim</p>
               </div>
             </div>
           </AnimatedSection>
 
           <AnimatedSection delay={0.2}>
-            <p className="text-lg leading-relaxed text-forest/80 dark:text-cream/80">
-              Merhaba, ben <strong className="text-forest dark:text-cream">Dyt. Aylin Yılmaz</strong>.
-              Hacettepe Üniversitesi Beslenme ve Diyetetik bölümünden mezun olduktan sonra
-              klinik beslenme alanında yüksek lisansımı tamamladım.
-            </p>
-            <p className="mt-4 text-lg leading-relaxed text-forest/80 dark:text-cream/80">
-              12 yılı aşkın deneyimimle binlerce danışanıma sağlıklı yaşam yolculuklarında
-              eşlik ettim. Her bireyin benzersiz olduğuna inanıyor, bilimsel temelli ve
-              kişiye özel beslenme programları hazırlıyorum.
-            </p>
+            {siteConfig.about.paragraphs.map((paragraph, i) => (
+              <p
+                key={i}
+                className={`text-lg leading-relaxed text-forest/80 dark:text-cream/80${i > 0 ? " mt-4" : ""}`}
+              >
+                {i === 0 ? (
+                  <>
+                    Merhaba, ben{" "}
+                    <strong className="text-forest dark:text-cream">
+                      {siteConfig.name}
+                    </strong>
+                    . {paragraph}
+                  </>
+                ) : (
+                  paragraph
+                )}
+              </p>
+            ))}
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               {credentials.map((cred, i) => {

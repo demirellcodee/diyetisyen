@@ -1,3 +1,8 @@
+/**
+ * Sağlıklı öğünler — yemek kartlarını buradan düzenleyin.
+ * Fotoğraf: public/ klasörüne at → image: "/dosya.jpg"
+ */
+
 export type MealCategory = "kahvalti" | "ogle" | "aksam" | "ara";
 
 export interface Meal {
@@ -81,55 +86,4 @@ export const meals: Meal[] = [
     description: "Muz, yaban mersini, chia tohumu",
     image: "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=600&q=80",
   },
-];
-
-export const services = [
-  {
-    id: 1,
-    title: "Kilo Verme",
-    description: "Bilimsel temelli, sürdürülebilir kilo verme programları ile hedeflerinize ulaşın.",
-    icon: "scale",
-  },
-  {
-    id: 2,
-    title: "Kilo Alma",
-    description: "Sağlıklı kilo alımı için kişiye özel beslenme planları.",
-    icon: "trending-up",
-  },
-  {
-    id: 3,
-    title: "Sporcu Beslenmesi",
-    description: "Performansınızı artıracak profesyonel sporcu beslenme danışmanlığı.",
-    icon: "dumbbell",
-  },
-  {
-    id: 4,
-    title: "Kurumsal Danışmanlık",
-    description: "Şirketiniz için kurumsal beslenme ve wellness programları.",
-    icon: "building",
-  },
-  {
-    id: 5,
-    title: "Gebelik Beslenmesi",
-    description: "Anne ve bebek sağlığı için özel gebelik beslenme programları.",
-    icon: "heart",
-  },
-  {
-    id: 6,
-    title: "Online Diyet Programı",
-    description: "Evden takip edebileceğiniz online diyet ve danışmanlık hizmeti.",
-    icon: "monitor",
-  },
-];
-
-export const stats = [
-  { label: "Danışan Sayısı", value: 2500, suffix: "+" },
-  { label: "Yıllık Deneyim", value: 12, suffix: "" },
-  { label: "Başarı Oranı", value: 98, suffix: "%" },
-];
-
-export const credentials = [
-  { title: "Eğitim", items: ["Hacettepe Üniversitesi Beslenme ve Diyetetik", "Yüksek Lisans - Klinik Beslenme"] },
-  { title: "Uzmanlık Alanları", items: ["Kilo Yönetimi", "Sporcu Beslenmesi", "Gebelik Beslenmesi", "Metabolik Hastalıklar"] },
-  { title: "Sertifikalar", items: ["Türkiye Diyetisyenler Derneği Üyesi", "Sporcu Beslenmesi Sertifikası", "Online Danışmanlık Sertifikası"] },
 ];
